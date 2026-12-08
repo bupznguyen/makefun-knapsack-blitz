@@ -99,7 +99,7 @@ def solve_case(raw_items, cap):
             items.append((w, v))
             total_weight += w
             total_value += v
-    if not items or cap == 0:
+    if not items:
         return 0
     if total_weight <= cap:
         return total_value
