@@ -20,7 +20,7 @@ def _cap_dp(items, cap):
     """Max value with total weight <= cap; cost ~ n * cap cells."""
     dp = [0] * (cap + 1)
     for w, v in items:
-        dp[w:] = [a if a >= b + v else b + v for a, b in zip(dp[w:], dp)]
+        dp[w:] = [x if (x := b + v) > a else a for a, b in zip(dp[w:], dp)]
     return dp[cap]
 
 
@@ -29,7 +29,7 @@ def _val_dp(items, total_value, cap):
     dp = [_INF] * (total_value + 1)
     dp[0] = 0
     for w, v in items:
-        dp[v:] = [a if a <= b + w else b + w for a, b in zip(dp[v:], dp)]
+        dp[v:] = [x if (x := b + w) < a else a for a, b in zip(dp[v:], dp)]
     for j in range(total_value, -1, -1):
         if dp[j] <= cap:
             return j
